@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lista de Presentes da Angela - Comédia & Pix!</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #f0fff0;
+    color: #2e8b57;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    color: #006400;
+  }
+  .gift-list {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .gift-item {
+    border: 2px solid #2e8b57;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #d0f0c0;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.1);
+  }
+  .gift-item img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  .gift-name {
+    font-size: 1.3em;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  .gift-price {
+    font-size: 1.1em;
+    margin-bottom: 12px;
+  }
+  .stock {
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+  button {
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:disabled, button.esgotado {
+    background-color: #a9a9a9;
+    cursor: not-allowed;
+  }
+  button:hover:not(:disabled) {
+    background-color: #3cb371;
+  }
+  footer {
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎁 Lista de Presentes da Angela - Escolha seu mimo com Pix! 🎉</h1>
+
+<div class="gift-list" id="gift-list"></div>
+
+<footer>
+  Pix para presente? <strong>angelasarto.silva@gmail.com</strong> - Obrigada desde já, sua generosidade vale mais que brigadeiro!
+</footer>
+
+<script>
+  const pixKey = "angelasarto.silva@gmail.com";
+
+  const gifts = [
+    { id:1, name:"Aumente em 30% sua chance de pegar o buquê", img:"https://lh3.googleusercontent.com/d/1Sp4weesT7VqV7O96jcNCX6epYSJrHLMW", price:328.00, stock:3 },
+    { id:2, name:"Band-aid para quando a noiva descer a lenha no noivo.", img:"https://lh3.googleusercontent.com/d/1Jsx5bRY7uDNDq4waf1DS0VW9fuWNqgca", price:65.00, stock:5 },
+    { id:3, name:"Caneca especial para o noivo.", img:"https://lh3.googleusercontent.com/d/1E6ss1SaP6hDQ-mvys0hoyIuKhgCvniXs", price:120.00, stock:4 },
+    { id:4, name:"Chá de camomila pra noiva ter paciência com o noivo.", img:"https://lh3.googleusercontent.com/d/13tprhdVQM_n2iDYbAYB7jzJEEiLir3Ba", price:85.00, stock:5 },
+    { id:5, name:"Coberto pra noiva estar sempre coberta de razão", img:"https://lh3.googleusercontent.com/d/1BZtFHUJ4cvS5Q5DWAFlWJgmvPq94UsUW", price:132.50, stock:5 },
+    { id:6, name:"Curso de culinária para o noivo.", img:"https://lh3.googleusercontent.com/d/1ifmlxPO7kjmGFRvIhFfR5ZtnNWRMwale", price:224.80, stock:3 },
+    { id:7, name:"Dar pitaco/falar mal da festa", img:"https://lh3.googleusercontent.com/d/1zB7D65ACUB2aBWJyie7ax4iwxwDfGImI", price:850.00, stock:2 },
+    { id:8, name:"Deus te iluminou e você resolveu dar uma boa ajuda na nossa lua de mel", img:"https://lh3.googleusercontent.com/d/1qMqiCodcUX8Mb9eggm9b-FytNUT_vJ-L", price:650.00, stock:3 },
+    { id:9, name:"Domingos com 48hrs para os noivos descansarem", img:"https://lh3.googleusercontent.com/d/147T9vZR1ie_JbemHwQhZQ_l3ZTis4XhE", price:100.00, stock:5 },
+    { id:10, name:"Fast pass para furar a fila do bar", img:"https://lh3.googleusercontent.com/d/1zg6dN3GACr_xMw763XAN5couvUc-xwwR", price:90.00, stock:5 },
+    { id:11, name:"Levar alguém que não foi convidado", img:"https://lh3.googleusercontent.com/d/1HTMLl4qzLcaT4NTLuZYgvdK7TDoLzFKz", price:520.00, stock:3 },
+    { id:12, name:"Patrocine a despedida de solteira da noiva.", img:"https://lh3.googleusercontent.com/d/1yqCLnjWFi94l7oBpWqUoIoFGkts3b_gM", price:250.00, stock:4 },
+    { id:13, name:"Só pra dizer que não dei nada", img:"https://lh3.googleusercontent.com/d/1N7aSkDiiJulEsKWdyQhBQ2Ag5SLK6hHi", price:58.50, stock:5 },
+    { id:14, name:"Para a noiva não atrasar", img:"https://lh3.googleusercontent.com/d/1O4JgmKIbJChn0J_aojYN__7oaKKhX7On", price:320.00, stock:2 },
+    { id:15, name:"Corte de cabelo do noivo por 6 meses", img:"https://lh3.googleusercontent.com/d/1_8rEy2dh6bHqvkG2gwTzZwsvAu3aezLm", price:460.00, stock:4 },
+    { id:16, name:"Deus te iluminou e você resolveu ajudar", img:"https://lh3.googleusercontent.com/d/1GmbdLM_-IoOWkytOj63wMBTSbaVCkerV", price:980.00, stock:2 },
+    { id:17, name:"Prioridade na fila do buffet", img:"https://lh3.googleusercontent.com/d/1ajrQjoiPejGMjgv_m6E_134p3laMe3Xz", price:160.00, stock:3 }
+  ];
+
+  function updateStockAndButton(gift) {
+    gift.stock--;
+    if (gift.stock <= 0) {
+      gift.stock = 0;
+      return true;
+    }
+    return false;
+  }
+
+  function renderGifts() {
+    const container = document.getElementById("gift-list");
+    container.innerHTML = "";
+    gifts.forEach(gift => {
+      const div = document.createElement("div");
+      div.className = "gift-item";
+
+      const imgTag = gift.img 
+        ? `<img src="${gift.img}" alt="${gift.name}" />` 
+        : `<div style="font-style: italic; color: #666; margin-bottom: 10px;">Imagem não disponível</div>`;
+
+      div.innerHTML = `
+        ${imgTag}
+        <div class="gift-name">${gift.name}</div>
+        <div class="gift-price">Preço: R$ ${gift.price.toFixed(2)}</div>
+        <div class="stock">Estoque: ${gift.stock} ${gift.stock === 1 ? "unidade" : "unidades"}</div>
+        <button ${gift.stock === 0 ? "disabled class='esgotado'" : ""} data-id="${gift.id}">
+          ${gift.stock === 0 ? "Esgotado 😢" : "Comprar com Pix"}
+        </button>
+      `;
+
+      container.appendChild(div);
+    });
+  }
+
+  function handleBuy(event) {
+    if (!event.target.matches("button")) return;
+    const id = parseInt(event.target.getAttribute("data-id"));
+    const gift = gifts.find(g => g.id === id);
+    if (!gift || gift.stock === 0) return;
+
+    const confirmed = confirm(`Você vai comprar "${gift.name}" por R$ ${gift.price.toFixed(2)}. Confirma?`);
+    if (!confirmed) return;
+
+    // Decrementa o estoque e atualiza botão
+    const esgotado = updateStockAndButton(gift);
+    renderGifts();
+
+    alert(`Envie o Pix para: ${pixKey}\nValor: R$ ${gift.price.toFixed(2)}\nMensagem: Compra - ${gift.name}`);
+  }
+
+  document.getElementById("gift-list").addEventListener("click", handleBuy);
+
+  renderGifts();
+</script>
+
+</body>
+</html>
